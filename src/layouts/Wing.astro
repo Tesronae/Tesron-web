@@ -1,0 +1,30 @@
+---
+import '../styles/wing.css';
+import Base from './Base.astro';
+import WingHeader from '../components/WingHeader.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  accent: string;
+  glow: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, accent, glow, noindex, schema } = Astro.props;
+---
+
+<Base
+  title={title}
+  description={description}
+  schema={schema}
+  noindex={noindex}
+  themeColor="#080e18"
+  bodyId="wing-top"
+  bodyStyle={`--accent:${accent};--glow:${glow}`}
+>
+  <WingHeader />
+  <slot />
+  <footer style="justify-content:flex-end"><a href="#wing-top">Back to top ↑</a></footer>
+</Base>

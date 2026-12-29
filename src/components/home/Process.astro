@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import ridge from '../../assets/ridge.png';
+---
+<section class="band process" id="process" aria-labelledby="h-process">
+  <div class="process-landscape" aria-hidden="true"><div class="slope"><Image src={ridge} alt="" loading="lazy" format="webp" quality={82} /></div></div><div class="band-in process-grid">
+    <div class="process-side">
+      <div class="process-sticky">
+        <h2 id="h-process" class="band-h rv">A clear process, from idea to iteration.</h2>
+        <p class="band-lede rv">Every project moves through the same six stages, whichever wing it lands in. You always know what we are working on and what you get at the end of it.</p>
+        <div class="counter rv" aria-hidden="true"><span class="counter-reel"><span class="counter-col"><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b><b>06</b></span></span><span class="counter-total">of 06</span></div>
+        <div class="counter-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+    <ol class="stages"><li class="stage" data-stage="1"><h3>Understand</h3><p>Your users, workflows and the problem to solve.</p><p class="stage-out"><span>You get</span> A shared understanding</p></li><li class="stage" data-stage="2"><h3>Define</h3><p>Priorities, scope and technical requirements.</p><p class="stage-out"><span>You get</span> A focused project plan</p></li><li class="stage" data-stage="3"><h3>Design</h3><p>User experience, interfaces and system structure.</p><p class="stage-out"><span>You get</span> A direction you can review</p></li><li class="stage" data-stage="4"><h3>Build</h3><p>Implementation, integrations and iteration.</p><p class="stage-out"><span>You get</span> A working solution</p></li><li class="stage" data-stage="5"><h3>Validate</h3><p>Functionality, usability and the agreed requirements.</p><p class="stage-out"><span>You get</span> Confidence before launch</p></li><li class="stage" data-stage="6"><h3>Improve</h3><p>Feedback, maintenance and the next priorities.</p><p class="stage-out"><span>You get</span> A path for continued improvement</p></li></ol>
+  </div>
+</section>

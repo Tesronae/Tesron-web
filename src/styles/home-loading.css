@@ -1,0 +1,13 @@
+/* Loading order: hero text paints at once, then the 3D crystal fades in when its code arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  #gl { opacity: 0; transition: opacity 0.7s cubic-bezier(0.22, 0.64, 0.26, 1); }
+  .scene-ready #gl { opacity: 1; }
+  .hero-head .mask span,
+  .hero-head .mask + .mask span,
+  .hero-head .intro { animation: heroIn 0.7s cubic-bezier(0.22, 0.64, 0.26, 1); }
+}
+/* No opacity here: the browser counts text as painted only when it is visible. */
+@keyframes heroIn {
+  from { transform: translate3d(clamp(-24px, -2vw, -10px), 0, 0); }
+  to { transform: none; }
+}

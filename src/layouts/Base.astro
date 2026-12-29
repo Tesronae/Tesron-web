@@ -1,0 +1,76 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  themeColor?: string;
+  bodyId?: string;
+  bodyStyle?: string;
+  noindex?: boolean;
+  /** Page-specific schema.org nodes, added next to the Organization. */
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, themeColor = '#000000', bodyId, bodyStyle, noindex = false, schema = [] } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL('/og.png', Astro.site).href;
+const isPlaceholderDomain = Astro.site?.hostname === 'example.com';
+const orgId = new URL('/#organization', Astro.site).href;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: site.name,
+      legalName: site.legalName,
+      url: new URL('/', Astro.site).href,
+      logo: new URL('/favicon.png', Astro.site).href,
+      description: site.description,
+      address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country },
+      areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+      ...(site.email && { email: site.email }),
+      ...(site.phone && { telephone: site.phone }),
+      ...(site.profiles.length > 0 && { sameAs: site.profiles }),
+    },
+    ...schema,
+  ],
+};
+// "<" is escaped so page text can never close the script element.
+const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || isPlaceholderDomain) && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_AE" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <slot name="head" />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body id={bodyId} style={bodyStyle}>
+    <slot />
+  </body>
+</html>

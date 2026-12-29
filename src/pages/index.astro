@@ -1,0 +1,68 @@
+---
+import '../styles/fonts.css';
+import '../styles/home.css';
+import '../styles/home-loading.css';
+import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import Base from '../layouts/Base.astro';
+import Header from '../components/home/Header.astro';
+import Hero from '../components/home/Hero.astro';
+import Wings from '../components/home/Wings.astro';
+import Process from '../components/home/Process.astro';
+import About from '../components/home/About.astro';
+import Faq from '../components/home/Faq.astro';
+import Contact from '../components/home/Contact.astro';
+import Footer from '../components/home/Footer.astro';
+import { site } from '../config/site';
+
+const schema = [
+  { '@type': 'WebSite', name: site.name, url: new URL('/', Astro.site).href, inLanguage: 'en' },
+];
+---
+
+<Base
+  title="TESRON | Software, Web Design & AI Company in Sharjah, UAE"
+  description="TESRON builds websites, custom software, AI agents and the CRATEN ERP and POS system for UAE businesses, and researches robotics. Based in Sharjah."
+  schema={schema}
+>
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href={geist} crossorigin />
+    {/* Runs before first paint: pinned sections get their final height, and links such as /#contact jump instead of scrolling the whole page. */}
+    <script is:inline>
+      (function (root) {
+        root.classList.add('js');
+        if (!location.hash) return;
+        root.style.scrollBehavior = 'auto';
+        addEventListener('load', function () {
+          setTimeout(function () { root.style.scrollBehavior = ''; }, 100);
+        }, { once: true });
+      })(document.documentElement);
+    </script>
+  </Fragment>
+
+  <a class="skip button-sm" href="#main">Skip to content</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="stageshade" aria-hidden="true"></div>
+  <Header />
+  <div id="journey-progress" aria-hidden="true"><i></i></div>
+  <main id="main">
+    <Hero />
+    <div id="handoff" aria-hidden="true"></div>
+    <div id="arrive" aria-hidden="true"></div>
+    <Wings />
+    <Process />
+    <About />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import '../scripts/home/hero.js';
+  import '../scripts/home/journey.js';
+  import '../scripts/home/scroll.js';
+  import '../scripts/home/header.js';
+  import '../scripts/home/sections.js';
+  import '../scripts/home/progress.js';
+</script>
